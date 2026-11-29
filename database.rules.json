@@ -155,11 +155,11 @@
           "$store": {
             ".validate": "$store.matches(/^[0-9]{1,4}-[^<>\"'`]{1,60}$/)",
             "target": {
-              ".write": "(auth != null && (auth.token.email == 'merkez@bonusbag.app' || auth.token.email == 'bolge@bonusbag.app')) || data.parent().child('targetBy').val() != 'MERKEZ'",
+              ".write": "(auth != null && (auth.token.email == 'merkez@bonusbag.app' || auth.token.email == 'guliz@bonusbag.app' || auth.token.email == 'bolge@bonusbag.app')) || data.parent().child('targetBy').val() != 'MERKEZ'",
               ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
             },
             "targetBy": {
-              ".write": "(auth != null && auth.token.email == 'merkez@bonusbag.app') || (auth != null && auth.token.email == 'bolge@bonusbag.app' && newData.val() == 'BM') || (data.val() != 'MERKEZ' && newData.val() != 'MERKEZ')",
+              ".write": "(auth != null && auth.token.email == 'merkez@bonusbag.app') || (auth != null && (auth.token.email == 'bolge@bonusbag.app' || auth.token.email == 'guliz@bonusbag.app') && newData.val() == 'BM') || (data.val() != 'MERKEZ' && newData.val() != 'MERKEZ')",
               ".validate": "newData.isString() && (newData.val() == 'MM' || newData.val() == 'BM' || newData.val() == 'MERKEZ' || newData.val() == 'OTO')"
             },
             "isLocked": {
@@ -795,7 +795,7 @@
               ".validate": "$i.matches(/^[0-5]$/) && newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
             }
           },
-          ".write": "auth != null && auth.token.email == 'bolge@bonusbag.app'"
+          ".write": "auth != null && (auth.token.email == 'merkez@bonusbag.app' || auth.token.email == 'guliz@bonusbag.app' || auth.token.email == 'bolge@bonusbag.app')"
         },
         "items": {
           "$i": {
@@ -946,7 +946,7 @@
         }
       },
       "storemsg": {
-        ".write": "auth != null && (auth.token.email == 'merkez@bonusbag.app' || auth.token.email == 'bolge@bonusbag.app')",
+        ".write": "auth != null && (auth.token.email == 'merkez@bonusbag.app' || auth.token.email == 'guliz@bonusbag.app' || auth.token.email == 'bolge@bonusbag.app')",
         "$store": {
           "text": {
             ".validate": "newData.isString() && newData.val().length <= 200"
@@ -1042,7 +1042,7 @@
           }
         },
         "duels": {
-          ".write": "auth != null && (auth.token.email == 'merkez@bonusbag.app' || auth.token.email == 'bolge@bonusbag.app')",
+          ".write": "auth != null && (auth.token.email == 'merkez@bonusbag.app' || auth.token.email == 'guliz@bonusbag.app' || auth.token.email == 'bolge@bonusbag.app')",
           "$id": {
             ".validate": "newData.hasChildren(['a','b','t'])",
             "a": {
@@ -1554,7 +1554,7 @@
         "$date": {
           ".validate": "$date.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)",
           "$id": {
-            ".write": "auth != null && (auth.token.email == 'bolge@bonusbag.app' || auth.token.email == 'merkez@bonusbag.app') && !data.exists()",
+            ".write": "auth != null && (auth.token.email == 'bolge@bonusbag.app' || auth.token.email == 'guliz@bonusbag.app' || auth.token.email == 'merkez@bonusbag.app') && !data.exists()",
             ".validate": "newData.hasChildren(['bm','ts'])",
             "bm": {
               ".validate": "newData.isString() && newData.val().length <= 40"
