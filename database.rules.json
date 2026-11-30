@@ -1573,6 +1573,52 @@
             }
           }
         }
+      },
+      "yar": {
+        "$ay": {
+          ".write": "auth != null && (auth.token.email == 'merkez@bonusbag.app' || auth.token.email == 'guliz@bonusbag.app')",
+          "$k": {
+            "rows": {
+              "$c": {
+                "g": {
+                  ".validate": "newData.isNumber()"
+                },
+                "h": {
+                  ".validate": "newData.isNumber()"
+                },
+                "k": {
+                  ".validate": "newData.isNumber()"
+                },
+                "t": {
+                  ".validate": "newData.isNumber()"
+                },
+                "s": {
+                  ".validate": "newData.isNumber()"
+                },
+                "$o": {
+                  ".validate": false
+                }
+              }
+            },
+            "upd": {
+              "date": {
+                ".validate": "newData.isString()"
+              },
+              "ts": {
+                ".validate": "newData.isNumber()"
+              },
+              "n": {
+                ".validate": "newData.isNumber()"
+              },
+              "$o": {
+                ".validate": false
+              }
+            },
+            "$o": {
+              ".validate": false
+            }
+          }
+        }
       }
     },
     "watsons_v7_visits": {
