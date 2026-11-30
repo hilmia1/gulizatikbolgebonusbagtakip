@@ -1438,7 +1438,7 @@
         }
       },
       "atv": {
-        ".write": "auth != null && (auth.token.email == 'merkez@bonusbag.app' || auth.token.email == 'guliz@bonusbag.app')",
+        ".write": "auth != null && (auth.token.email == 'merkez@bonusbag.app' || auth.token.email == 'guliz@bonusbag.app' || auth.token.email == 'bot@bonusbag.app')",
         "s": {
           "$c": {
             ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000000"
@@ -1576,7 +1576,7 @@
       },
       "yar": {
         "$ay": {
-          ".write": "auth != null && (auth.token.email == 'merkez@bonusbag.app' || auth.token.email == 'guliz@bonusbag.app')",
+          ".write": "auth != null && (auth.token.email == 'merkez@bonusbag.app' || auth.token.email == 'guliz@bonusbag.app' || auth.token.email == 'bot@bonusbag.app')",
           "$k": {
             "rows": {
               "$c": {
@@ -1593,6 +1593,9 @@
                   ".validate": "newData.isNumber()"
                 },
                 "s": {
+                  ".validate": "newData.isNumber()"
+                },
+                "q": {
                   ".validate": "newData.isNumber()"
                 },
                 "$o": {
