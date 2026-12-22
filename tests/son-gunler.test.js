@@ -20,7 +20,7 @@ function scripts() {
 }
 
 test('son N gün listesi dünden başlar, gün atlamaz', () => {
-  const m = scripts().match(/let L=(function\(\$\)\{const _=\[\],Y=new Date\(ACTIVE_DATE[^}]*return _\})/);
+  const m = scripts().match(/let L=(function\(\$\)\{const _=\[\],[\w$]+=new Date\(ACTIVE_DATE[^}]*return _\})/);
   assert.ok(m, 'L fonksiyonu index.html içinde bulunamadı');
   const L = new Function('ACTIVE_DATE', 'return ' + m[1])('2026-12-21');
   assert.deepStrictEqual(L(3), ['2026-12-20', '2026-12-19', '2026-12-18']);

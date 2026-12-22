@@ -21,7 +21,7 @@ function scripts() {
 const code = scripts();
 
 test('kampanya dağıtımı (campOvDist) tam 30 gün geriden başlar', () => {
-  const m = code.match(/const (Y=new Date\(ACTIVE_DATE\+"[^"]+"\),J=new Date\(Y\.getTime\(\)-30\*864e5\),te=J\.toISOString\(\)\.slice\(0,10\));P\.forEach/);
+  const m = code.match(/const ([\w$]+=new Date\(ACTIVE_DATE\+"[^"]+"\),[\w$]+=new Date\([\w$]+\.getTime\(\)-30\*864e5\),te=[\w$]+\.toISOString\(\)\.slice\(0,10\));P\.forEach/);
   assert.ok(m, 'campOvDist başlangıç hesabı bulunamadı');
   const te = new Function('ACTIVE_DATE', 'const ' + m[1] + ';return te')('2026-12-21');
   assert.strictEqual(te, '2026-11-21');
