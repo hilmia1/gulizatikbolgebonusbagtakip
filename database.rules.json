@@ -1137,6 +1137,21 @@
           }
         }
       },
+      "kazi": {
+        "$date": {
+          ".validate": "$date.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/)",
+          "$kod": {
+            ".validate": "$kod.matches(/^[0-9]{1,4}$/)",
+            "$k": {
+              ".validate": "$k.matches(/^[a-z]{2,5}$/)",
+              "$dev": {
+                ".write": "auth != null",
+                ".validate": "$dev.matches(/^[a-z0-9]{4,12}$/) && newData.isBoolean() && newData.val() == true"
+              }
+            }
+          }
+        }
+      },
       "lvopen": {
         "$date": {
           ".validate": "$date.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/)",
